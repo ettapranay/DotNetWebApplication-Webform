@@ -1,0 +1,28 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="StudentProfile.Master.cs" Inherits="MyWebApp1.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <br />
+            <asp:Menu ID="mnu" runat="server" Orientation="Horizontal">
+                <Items>
+                    <asp:MenuItem NavigateUrl="~/FirstPage.aspx" Text="Home" Value="Home"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/StudentApp.aspx" Text="StudentProfile" Value="StudentProfile"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/FeeDetails.aspx" Text="FeeDetails" Value="FeeDetails"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/StudentDetails.aspx" Text="StudentDetails" Value="StudentDetails"></asp:MenuItem>
+                </Items>
+            </asp:Menu>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

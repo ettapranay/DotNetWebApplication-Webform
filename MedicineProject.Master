@@ -1,0 +1,33 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MedicineProject.Master.cs" Inherits="MyWebApp1.Site3" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <br />
+            <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal">
+                <Items>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineHomePage.aspx" Text="Home" Value="Home"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineType.aspx" Text="MedicineType" Value="MedicineType"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineDetails.aspx" Text="MedicineDetails" Value="MedicineDetails"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineSearch.aspx" Text="MedicineSearch" Value="MedicineSearch"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedStaffDetails.aspx" Text="StaffDetails" Value="StaffDetails"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedCustomerDetails.aspx" Text="CustomerDetails" Value="CustomerDetails"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineTransport.aspx" Text="MedicineDelivary" Value="MedicineDelivary"></asp:MenuItem>
+                    <asp:MenuItem NavigateUrl="~/frmMedicineSales.aspx" Text="MedicineSales" Value="MedicineSales"></asp:MenuItem>
+                </Items>
+            </asp:Menu>
+            <asp:Button ID="btnlogout" runat="server" BackColor="Red" OnClick="btnlogout_Click" Text="Logout" />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

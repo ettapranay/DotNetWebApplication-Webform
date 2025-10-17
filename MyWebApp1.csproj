@@ -1,0 +1,826 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3C280708-4611-42ED-BB87-F8309A7AA5AF}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MyWebApp1</RootNamespace>
+    <AssemblyName>MyWebApp1</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44361</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=7.5.0.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.7.5.0\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=7.5.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.Interfaces.7.5.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=7.5.0.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.System.Drawing.7.5.0\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.barcodes, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.barcodes.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.bouncy-castle-adapter, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.bouncy-castle-adapter.9.2.0\lib\net461\itext.bouncy-castle-adapter.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.bouncy-castle-connector, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.bouncy-castle-connector.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.commons, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.commons.9.2.0\lib\net461\itext.commons.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.forms, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.forms.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.io, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.io.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.kernel, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.kernel.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.layout, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.layout.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfa, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfua, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.pdfua.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.sign, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.sign.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.styledxmlparser, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.styledxmlparser.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.svg, Version=9.2.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\itext.9.2.0\lib\net461\itext.svg.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.DependencyInjection.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.DependencyInjection.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Logging.5.0.0\lib\net461\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Logging.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Options.5.0.0\lib\net461\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Primitives.5.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="myCalc">
+      <HintPath>..\myCalc\bin\Debug\myCalc.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Diagnostics.DiagnosticSource.5.0.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing.Common, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Drawing.Common.8.0.4\lib\net462\System.Drawing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="frm11Twointegers.aspx" />
+    <Content Include="frm13CheckPositiveOrNegative.aspx" />
+    <Content Include="frm14LeapYear.aspx" />
+    <Content Include="frm16Integer.aspx" />
+    <Content Include="frm17Height.aspx" />
+    <Content Include="frm19Coordinate.aspx" />
+    <Content Include="frm20Admission.aspx" />
+    <Content Include="frm21QuadraticEquation.aspx" />
+    <Content Include="frm6MultiplicationThreeNumbers.aspx" />
+    <Content Include="frm6ProfitandLoss.aspx" />
+    <Content Include="frm7triangle.aspx" />
+    <Content Include="frm7ArthmaticOperation.aspx" />
+    <Content Include="frm8triangleEIS.aspx" />
+    <Content Include="frm9Temperature.aspx" />
+    <Content Include="frmAdd.aspx" />
+    <Content Include="frm3CalculationNumbers.aspx" />
+    <Content Include="frmCheckbalance.aspx" />
+    <Content Include="frmCheckBoxColors.aspx" />
+    <Content Include="frmDashboard.aspx" />
+    <Content Include="frmDates.aspx" />
+    <Content Include="frmDeposit.aspx" />
+    <Content Include="frmDropandRadio.aspx" />
+    <Content Include="frmDropDown.aspx" />
+    <Content Include="frmDropDown2.aspx" />
+    <Content Include="frmDropDown3.aspx" />
+    <Content Include="frmDropDownAssignment.aspx" />
+    <Content Include="frmElectricityBill.aspx" />
+    <Content Include="frm12EvenOddNumberAnd15Voter.aspx" />
+    <Content Include="frm8ForandForEachloopandMultiplicationtable.aspx" />
+    <Content Include="frmFullName.aspx" />
+    <Content Include="frmFirstForm.aspx" />
+    <Content Include="frm2GeometricalShape.aspx" />
+    <Content Include="frm18HighestNumber.aspx" />
+    <Content Include="frm1RadioButtonGrade.aspx" />
+    <Content Include="frm10StudentMarks.aspx" />
+    <Content Include="frmMarksMemo.aspx" />
+    <Content Include="frmMedLoginpage.aspx" />
+    <Content Include="frmMedRegistrationPage.aspx" />
+    <Content Include="frmmenu.aspx" />
+    <Content Include="frmmenu1.aspx" />
+    <Content Include="frmmenu2.aspx" />
+    <Content Include="frmOops.aspx" />
+    <Content Include="frmOopsInheritance.aspx" />
+    <Content Include="frmRadioButtonValidation.aspx" />
+    <Content Include="frmStudentApplicationForm.aspx" />
+    <Content Include="frmStudentLoanForm.aspx" />
+    <Content Include="frmStudents.aspx" />
+    <Content Include="frmUserDetails.aspx" />
+    <Content Include="frmSwapNumber.aspx" />
+    <Content Include="frmvalidationform.aspx" />
+    <Content Include="frmWithDraw.aspx" />
+    <Content Include="HtmlPage1.html" />
+    <Content Include="Web.config" />
+    <Content Include="Home.aspx" />
+    <Content Include="View.aspx" />
+    <Content Include="Items.aspx" />
+    <Content Include="FirstPage.aspx" />
+    <Content Include="StudentApp.aspx" />
+    <Content Include="FeeDetails.aspx" />
+    <Content Include="StudentDetails.aspx" />
+    <Content Include="frmClassDetails.aspx" />
+    <Content Include="frmSchoolHomePage.aspx" />
+    <Content Include="frmClassSections.aspx" />
+    <Content Include="frmSchoolAdmission.aspx" />
+    <Content Include="frmMedicineHomePage.aspx" />
+    <Content Include="frmMedicineDetails.aspx" />
+    <Content Include="frmMedicineSearch.aspx" />
+    <Content Include="frmMedicineType.aspx" />
+    <Content Include="frmMedStaffDetails.aspx" />
+    <Content Include="frmMedCustomerDetails.aspx" />
+    <Content Include="frmMedicineTransport.aspx" />
+    <Content Include="frmMedicineSales.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="frm11Twointegers.aspx.cs">
+      <DependentUpon>frm11Twointegers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm11Twointegers.aspx.designer.cs">
+      <DependentUpon>frm11Twointegers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm13CheckPositiveOrNegative.aspx.cs">
+      <DependentUpon>frm13CheckPositiveOrNegative.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm13CheckPositiveOrNegative.aspx.designer.cs">
+      <DependentUpon>frm13CheckPositiveOrNegative.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm14LeapYear.aspx.cs">
+      <DependentUpon>frm14LeapYear.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm14LeapYear.aspx.designer.cs">
+      <DependentUpon>frm14LeapYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm16Integer.aspx.cs">
+      <DependentUpon>frm16Integer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm16Integer.aspx.designer.cs">
+      <DependentUpon>frm16Integer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm17Height.aspx.cs">
+      <DependentUpon>frm17Height.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm17Height.aspx.designer.cs">
+      <DependentUpon>frm17Height.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm19Coordinate.aspx.cs">
+      <DependentUpon>frm19Coordinate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm19Coordinate.aspx.designer.cs">
+      <DependentUpon>frm19Coordinate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm20Admission.aspx.cs">
+      <DependentUpon>frm20Admission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm20Admission.aspx.designer.cs">
+      <DependentUpon>frm20Admission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm21QuadraticEquation.aspx.cs">
+      <DependentUpon>frm21QuadraticEquation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm21QuadraticEquation.aspx.designer.cs">
+      <DependentUpon>frm21QuadraticEquation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm6MultiplicationThreeNumbers.aspx.cs">
+      <DependentUpon>frm6MultiplicationThreeNumbers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm6MultiplicationThreeNumbers.aspx.designer.cs">
+      <DependentUpon>frm6MultiplicationThreeNumbers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm6ProfitandLoss.aspx.cs">
+      <DependentUpon>frm6ProfitandLoss.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm6ProfitandLoss.aspx.designer.cs">
+      <DependentUpon>frm6ProfitandLoss.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm7triangle.aspx.cs">
+      <DependentUpon>frm7triangle.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm7triangle.aspx.designer.cs">
+      <DependentUpon>frm7triangle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm7ArthmaticOperation.aspx.cs">
+      <DependentUpon>frm7ArthmaticOperation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm7ArthmaticOperation.aspx.designer.cs">
+      <DependentUpon>frm7ArthmaticOperation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm8triangleEIS.aspx.cs">
+      <DependentUpon>frm8triangleEIS.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm8triangleEIS.aspx.designer.cs">
+      <DependentUpon>frm8triangleEIS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm9Temperature.aspx.cs">
+      <DependentUpon>frm9Temperature.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm9Temperature.aspx.designer.cs">
+      <DependentUpon>frm9Temperature.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdd.aspx.cs">
+      <DependentUpon>frmAdd.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmAdd.aspx.designer.cs">
+      <DependentUpon>frmAdd.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm3CalculationNumbers.aspx.cs">
+      <DependentUpon>frm3CalculationNumbers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm3CalculationNumbers.aspx.designer.cs">
+      <DependentUpon>frm3CalculationNumbers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmCheckbalance.aspx.cs">
+      <DependentUpon>frmCheckbalance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmCheckbalance.aspx.designer.cs">
+      <DependentUpon>frmCheckbalance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmCheckBoxColors.aspx.cs">
+      <DependentUpon>frmCheckBoxColors.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmCheckBoxColors.aspx.designer.cs">
+      <DependentUpon>frmCheckBoxColors.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDashboard.aspx.cs">
+      <DependentUpon>frmDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDashboard.aspx.designer.cs">
+      <DependentUpon>frmDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDates.aspx.cs">
+      <DependentUpon>frmDates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDates.aspx.designer.cs">
+      <DependentUpon>frmDates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDeposit.aspx.cs">
+      <DependentUpon>frmDeposit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDeposit.aspx.designer.cs">
+      <DependentUpon>frmDeposit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDropandRadio.aspx.cs">
+      <DependentUpon>frmDropandRadio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDropandRadio.aspx.designer.cs">
+      <DependentUpon>frmDropandRadio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDropDown.aspx.cs">
+      <DependentUpon>frmDropDown.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDropDown.aspx.designer.cs">
+      <DependentUpon>frmDropDown.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDropDown2.aspx.cs">
+      <DependentUpon>frmDropDown2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDropDown2.aspx.designer.cs">
+      <DependentUpon>frmDropDown2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDropDown3.aspx.cs">
+      <DependentUpon>frmDropDown3.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDropDown3.aspx.designer.cs">
+      <DependentUpon>frmDropDown3.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmDropDownAssignment.aspx.cs">
+      <DependentUpon>frmDropDownAssignment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmDropDownAssignment.aspx.designer.cs">
+      <DependentUpon>frmDropDownAssignment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmElectricityBill.aspx.cs">
+      <DependentUpon>frmElectricityBill.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmElectricityBill.aspx.designer.cs">
+      <DependentUpon>frmElectricityBill.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm12EvenOddNumberAnd15Voter.aspx.cs">
+      <DependentUpon>frm12EvenOddNumberAnd15Voter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm12EvenOddNumberAnd15Voter.aspx.designer.cs">
+      <DependentUpon>frm12EvenOddNumberAnd15Voter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm8ForandForEachloopandMultiplicationtable.aspx.cs">
+      <DependentUpon>frm8ForandForEachloopandMultiplicationtable.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm8ForandForEachloopandMultiplicationtable.aspx.designer.cs">
+      <DependentUpon>frm8ForandForEachloopandMultiplicationtable.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmFullName.aspx.cs">
+      <DependentUpon>frmFullName.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmFullName.aspx.designer.cs">
+      <DependentUpon>frmFullName.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmFirstForm.aspx.cs">
+      <DependentUpon>frmFirstForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmFirstForm.aspx.designer.cs">
+      <DependentUpon>frmFirstForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm2GeometricalShape.aspx.cs">
+      <DependentUpon>frm2GeometricalShape.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm2GeometricalShape.aspx.designer.cs">
+      <DependentUpon>frm2GeometricalShape.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm18HighestNumber.aspx.cs">
+      <DependentUpon>frm18HighestNumber.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm18HighestNumber.aspx.designer.cs">
+      <DependentUpon>frm18HighestNumber.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm1RadioButtonGrade.aspx.cs">
+      <DependentUpon>frm1RadioButtonGrade.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm1RadioButtonGrade.aspx.designer.cs">
+      <DependentUpon>frm1RadioButtonGrade.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frm10StudentMarks.aspx.cs">
+      <DependentUpon>frm10StudentMarks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frm10StudentMarks.aspx.designer.cs">
+      <DependentUpon>frm10StudentMarks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMarksMemo.aspx.cs">
+      <DependentUpon>frmMarksMemo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMarksMemo.aspx.designer.cs">
+      <DependentUpon>frmMarksMemo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedLoginpage.aspx.cs">
+      <DependentUpon>frmMedLoginpage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedLoginpage.aspx.designer.cs">
+      <DependentUpon>frmMedLoginpage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedRegistrationPage.aspx.cs">
+      <DependentUpon>frmMedRegistrationPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedRegistrationPage.aspx.designer.cs">
+      <DependentUpon>frmMedRegistrationPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmmenu.aspx.cs">
+      <DependentUpon>frmmenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmmenu.aspx.designer.cs">
+      <DependentUpon>frmmenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmmenu1.aspx.cs">
+      <DependentUpon>frmmenu1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmmenu1.aspx.designer.cs">
+      <DependentUpon>frmmenu1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmmenu2.aspx.cs">
+      <DependentUpon>frmmenu2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmmenu2.aspx.designer.cs">
+      <DependentUpon>frmmenu2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmOops.aspx.cs">
+      <DependentUpon>frmOops.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmOops.aspx.designer.cs">
+      <DependentUpon>frmOops.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmOopsInheritance.aspx.cs">
+      <DependentUpon>frmOopsInheritance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmOopsInheritance.aspx.designer.cs">
+      <DependentUpon>frmOopsInheritance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmRadioButtonValidation.aspx.cs">
+      <DependentUpon>frmRadioButtonValidation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmRadioButtonValidation.aspx.designer.cs">
+      <DependentUpon>frmRadioButtonValidation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmStudentApplicationForm.aspx.cs">
+      <DependentUpon>frmStudentApplicationForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmStudentApplicationForm.aspx.designer.cs">
+      <DependentUpon>frmStudentApplicationForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmStudentLoanForm.aspx.cs">
+      <DependentUpon>frmStudentLoanForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmStudentLoanForm.aspx.designer.cs">
+      <DependentUpon>frmStudentLoanForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmStudents.aspx.cs">
+      <DependentUpon>frmStudents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmStudents.aspx.designer.cs">
+      <DependentUpon>frmStudents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmUserDetails.aspx.cs">
+      <DependentUpon>frmUserDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmUserDetails.aspx.designer.cs">
+      <DependentUpon>frmUserDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmvalidationform.aspx.cs">
+      <DependentUpon>frmvalidationform.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmvalidationform.aspx.designer.cs">
+      <DependentUpon>frmvalidationform.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmWithDraw.aspx.cs">
+      <DependentUpon>frmWithDraw.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmWithDraw.aspx.designer.cs">
+      <DependentUpon>frmWithDraw.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="myPage.Master.cs">
+      <DependentUpon>myPage.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="myPage.Master.designer.cs">
+      <DependentUpon>myPage.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="frmSwapNumber.aspx.cs">
+      <DependentUpon>frmSwapNumber.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmSwapNumber.aspx.designer.cs">
+      <DependentUpon>frmSwapNumber.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MedicineProject.Master.cs">
+      <DependentUpon>MedicineProject.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MedicineProject.Master.designer.cs">
+      <DependentUpon>MedicineProject.Master</DependentUpon>
+    </Compile>
+    <Compile Include="StudentProject.Master.cs">
+      <DependentUpon>StudentProject.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentProject.Master.designer.cs">
+      <DependentUpon>StudentProject.Master</DependentUpon>
+    </Compile>
+    <Compile Include="StudentProfile.Master.cs">
+      <DependentUpon>StudentProfile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentProfile.Master.designer.cs">
+      <DependentUpon>StudentProfile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="View.aspx.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="View.aspx.designer.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Items.aspx.cs">
+      <DependentUpon>Items.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Items.aspx.designer.cs">
+      <DependentUpon>Items.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FirstPage.aspx.cs">
+      <DependentUpon>FirstPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FirstPage.aspx.designer.cs">
+      <DependentUpon>FirstPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentApp.aspx.cs">
+      <DependentUpon>StudentApp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentApp.aspx.designer.cs">
+      <DependentUpon>StudentApp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FeeDetails.aspx.cs">
+      <DependentUpon>FeeDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FeeDetails.aspx.designer.cs">
+      <DependentUpon>FeeDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentDetails.aspx.cs">
+      <DependentUpon>StudentDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentDetails.aspx.designer.cs">
+      <DependentUpon>StudentDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmClassDetails.aspx.cs">
+      <DependentUpon>frmClassDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmClassDetails.aspx.designer.cs">
+      <DependentUpon>frmClassDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmSchoolHomePage.aspx.cs">
+      <DependentUpon>frmSchoolHomePage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmSchoolHomePage.aspx.designer.cs">
+      <DependentUpon>frmSchoolHomePage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmClassSections.aspx.cs">
+      <DependentUpon>frmClassSections.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmClassSections.aspx.designer.cs">
+      <DependentUpon>frmClassSections.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmSchoolAdmission.aspx.cs">
+      <DependentUpon>frmSchoolAdmission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmSchoolAdmission.aspx.designer.cs">
+      <DependentUpon>frmSchoolAdmission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineHomePage.aspx.cs">
+      <DependentUpon>frmMedicineHomePage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineHomePage.aspx.designer.cs">
+      <DependentUpon>frmMedicineHomePage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineDetails.aspx.cs">
+      <DependentUpon>frmMedicineDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineDetails.aspx.designer.cs">
+      <DependentUpon>frmMedicineDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineSearch.aspx.cs">
+      <DependentUpon>frmMedicineSearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineSearch.aspx.designer.cs">
+      <DependentUpon>frmMedicineSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineType.aspx.cs">
+      <DependentUpon>frmMedicineType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineType.aspx.designer.cs">
+      <DependentUpon>frmMedicineType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedStaffDetails.aspx.cs">
+      <DependentUpon>frmMedStaffDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedStaffDetails.aspx.designer.cs">
+      <DependentUpon>frmMedStaffDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedCustomerDetails.aspx.cs">
+      <DependentUpon>frmMedCustomerDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedCustomerDetails.aspx.designer.cs">
+      <DependentUpon>frmMedCustomerDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineTransport.aspx.cs">
+      <DependentUpon>frmMedicineTransport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineTransport.aspx.designer.cs">
+      <DependentUpon>frmMedicineTransport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmMedicineSales.aspx.cs">
+      <DependentUpon>frmMedicineSales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmMedicineSales.aspx.designer.cs">
+      <DependentUpon>frmMedicineSales.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="myPage.Master" />
+    <None Include="packages.config" />
+    <Content Include="StudentProfile.Master" />
+    <Content Include="StudentProject.Master" />
+    <Content Include="MedicineProject.Master" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50706</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44361/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
